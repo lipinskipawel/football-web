@@ -12,7 +12,7 @@ const prod = {
   },
 };
 
-const Configuration = process.env.REACT_APP_STAGE === "production" ? prod : dev;
+const Configuration = import.meta.env.PROD ? prod : dev;
 
 const config = {
   // Add common config values here

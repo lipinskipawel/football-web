@@ -3,21 +3,52 @@
 This repository contains the code for the online 2D football game.
 It is based on the [desktop] client.
 
+It is a [React](https://react.dev/) app built with [Vite](https://vite.dev/) and managed with [pnpm](https://pnpm.io/).
+
 [desktop]: https://github.com/lipinskipawel/LAN-Game
 
-## Local development
+## Getting started
 
-This project is using `json-server` in order to mock the server responses. Run
-following command:
+The Node.js version is set in `.node-version`.
 
-```
-npx json-server --watch data/db.json --port 8000
-```
+Install the dependencies:
 
-In a separate terminal window start the application by:
-
-```
-npm start
+```bash
+pnpm install
 ```
 
-and open browser at http://localhost:3000 to see the application.
+### Football server (required)
+
+The app talks to the football server over WebSocket, so the server must be running
+on `ws://localhost:8080` (the lobby is at `ws://localhost:8080/lobby`).
+The URLs are set in `src/config.js`.
+
+## Available scripts
+
+### `pnpm dev`
+
+Runs the app in development mode.\
+Open [http://localhost:5173](http://localhost:5173) to view it in the browser.
+
+The page reloads when you save changes.
+
+### `pnpm test`
+
+Runs the tests with [Vitest](https://vitest.dev/) in watch mode.
+Use `pnpm test --run` to run them once.
+
+### `pnpm build`
+
+Builds the app for production into the `dist` folder.
+
+### `pnpm preview`
+
+Serves the production build from `dist` locally, so you can check it before deploying.
+Run `pnpm build` first.
+
+## Learn more
+
+- [Vite documentation](https://vite.dev/guide/)
+- [Vitest documentation](https://vitest.dev/guide/)
+- [React documentation](https://react.dev/)
+- [pnpm documentation](https://pnpm.io/motivation)
