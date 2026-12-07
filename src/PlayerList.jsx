@@ -2,7 +2,7 @@ import useWebSocket from "./hooks/useWebSocket";
 import { useCallback, useState } from "react";
 import config from "./config";
 import Player from "./Player";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import useLocalStorage from "./hooks/useLocalStorage";
 
 const PlayerList = () => {

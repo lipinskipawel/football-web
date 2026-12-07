@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router";
 import GamePanel from "./game/GamePanel";
 import Home from "./Home";
 import Login from "./Login";
