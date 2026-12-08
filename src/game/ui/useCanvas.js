@@ -97,7 +97,7 @@ const useCanvas = (points) => {
     drawMoves([]);
   }, [drawMoves]);
 
-  return [canvasRef, drawMoves];
+  return /** @type {const} */ ([canvasRef, drawMoves]);
 };
 
 export default useCanvas;

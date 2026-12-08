@@ -8,8 +8,9 @@ import { useEffect, useState } from "react";
  *
  * @param url that this hook will connect to
  * @param callbackOnMessage is a function that will be invoked with the data on every received message
- * @return {send, error} send is a function that is able to send data through WebSocket
- *                       error is a state that will indicate any error during the connection
+ * @return {{send: (dataToSend: any) => void, error: boolean | null}}
+ *         send is a function that is able to send data through WebSocket
+ *         error is a state that will indicate any error during the connection
  */
 const useWebSocket = (url, callbackOnMessage) => {
   const [socket, setSocket] = useState(null);

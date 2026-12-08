@@ -4,7 +4,12 @@
     "moduleResolution": "bundler",
     "target": "es2022",
     "jsx": "react-jsx",
-    "types": ["vitest/globals"]
+    "types": ["vite/client", "vitest/globals"],
+    "checkJs": true,
+    "strict": false,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "maxNodeModuleJsDepth": 0
   },
   "exclude": ["node_modules", "dist"]
 }

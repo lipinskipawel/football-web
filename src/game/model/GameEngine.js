@@ -1,5 +1,6 @@
 import MoveHistory from "./MoveHistory";
-import Point, { directionToDifference } from "./Point";
+import Point from "./Point";
+import { directionToDifference } from "./Direction";
 import preparePoint from "./StartingPoints";
 
 /**

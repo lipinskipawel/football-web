@@ -1,4 +1,5 @@
-import Point, { differenceToDirection } from "./Point";
+import Point from "./Point";
+import { differenceToDirection } from "./Direction";
 
 /**
  * This class is able to record all moves that has been made.
