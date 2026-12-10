@@ -20,7 +20,7 @@ class GameEngine {
     const copy = new GameEngine();
     copy.points = [...gameEngine.points];
     copy.ball = copy.points[gameEngine.ball.index];
-    copy.moveHistory = gameEngine.moveHistory.copy(gameEngine.moveHistory);
+    copy.moveHistory = gameEngine.moveHistory.copy();
     return copy;
   }
 

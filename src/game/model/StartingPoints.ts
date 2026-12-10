@@ -1,4 +1,6 @@
-const preparePoint = (point) => {
+import type Point from "./Point";
+
+const preparePoint = (point: Point): Point => {
   if (
     isInSideGoal(point.index) ||
     isInTheCorner(point.index) ||
@@ -42,31 +44,31 @@ const preparePoint = (point) => {
   return point;
 };
 
-function isBottomEdgeNearGoalLeft(index) {
+function isBottomEdgeNearGoalLeft(index: number): boolean {
   return index === 102;
 }
 
-function isBottomEdgeNearGoalRight(index) {
+function isBottomEdgeNearGoalRight(index: number): boolean {
   return index === 104;
 }
 
-function isTopEdgeNearGoalLeft(index) {
+function isTopEdgeNearGoalLeft(index: number): boolean {
   return index === 12;
 }
 
-function isTopEdgeNearGoalRight(index) {
+function isTopEdgeNearGoalRight(index: number): boolean {
   return index === 14;
 }
 
-function isTopEdgeOfPitch(index) {
+function isTopEdgeOfPitch(index: number): boolean {
   return index === 10 || index === 11 || index === 15 || index === 16;
 }
 
-function isBottomEdgeOfPitch(index) {
+function isBottomEdgeOfPitch(index: number): boolean {
   return index === 100 || index === 101 || index === 105 || index === 106;
 }
 
-function isOutSideOfPitch(index) {
+function isOutSideOfPitch(index: number): boolean {
   return (
     index === 0 ||
     index === 1 ||
@@ -83,11 +85,11 @@ function isOutSideOfPitch(index) {
   );
 }
 
-function isInTheCorner(index) {
+function isInTheCorner(index: number): boolean {
   return index === 9 || index === 17 || index === 99 || index === 107;
 }
 
-function isInSideGoal(index) {
+function isInSideGoal(index: number): boolean {
   return (
     index === 3 ||
     index === 4 ||
@@ -98,7 +100,7 @@ function isInSideGoal(index) {
   );
 }
 
-function isLeftWall(index) {
+function isLeftWall(index: number): boolean {
   return (
     index === 18 ||
     index === 27 ||
@@ -112,7 +114,7 @@ function isLeftWall(index) {
   );
 }
 
-function isRightWall(index) {
+function isRightWall(index: number): boolean {
   return (
     index === 26 ||
     index === 35 ||

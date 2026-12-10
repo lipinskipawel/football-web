@@ -24,10 +24,8 @@ class Point {
     });
   }
 
-  computeDistance(given_x: number, given_y: number): number {
-    return Math.sqrt(
-      Math.pow(this.x - given_x, 2) + Math.pow(this.y - given_y, 2)
-    );
+  computeDistance(x: number, y: number): number {
+    return Math.sqrt(Math.pow(this.x - x, 2) + Math.pow(this.y - y, 2));
   }
 
   canMove(destinationIndex: number): boolean {

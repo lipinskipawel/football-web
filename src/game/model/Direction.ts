@@ -3,6 +3,9 @@ export const DIRECTIONS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] as const;
 // Union of the array's element types: "N" | "NE" | "E" | ... | "NW".
 // `as const` keeps the literal values, and indexing the tuple type with
 // `[number]` turns them into a union, so DIRECTIONS is the single source of truth.
+//
+// This is better version (because of compile time support) of
+// export type Direction = "N" | "NE" | "E" | "SE" | "S" | "SW" | "W" | "NW";
 export type Direction = (typeof DIRECTIONS)[number];
 
 // How the point index changes when moving in a given direction (the board is 9 points wide).

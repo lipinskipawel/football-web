@@ -1,20 +1,25 @@
 import Point from "./Point";
-import { differenceToDirection } from "./Direction";
+import { type Direction, differenceToDirection } from "./Direction";
 
 /**
  * This class is able to record all moves that has been made.
  * It acts like the history of moves made on the game.
  */
 class MoveHistory {
-  constructor(initialPoint) {
+  private points: Point[];
+  private bucketOfMoves: Direction[][];
+
+  constructor(initialPoint: Point) {
     this.points = [initialPoint];
     this.bucketOfMoves = [[]];
   }
 
-  copy(moveHistory) {
-    const copy = new MoveHistory();
-    copy.points = [...moveHistory.points];
-    copy.bucketOfMoves = [...moveHistory.bucketOfMoves];
+  copy(): MoveHistory {
+    const copy = new MoveHistory(this.points[0]);
+    copy.points = [...this.points];
+    // copy each bucket too: register() pushes into the last bucket,
+    // so sharing inner arrays would leak moves made on the copy into the original
+    copy.bucketOfMoves = this.bucketOfMoves.map((bucket) => [...bucket]);
     return copy;
   }
 
@@ -28,19 +33,19 @@ class MoveHistory {
    *
    * @param point { Point } that will be stored
    */
-  register(point) {
+  register(point: Point): void {
     const lastPoint = this.points[this.points.length - 1];
     this.points.push(point);
     const direction = differenceToDirection(point.index - lastPoint.index);
 
     if (this.bucketOfMoves.length === 1 && this.bucketOfMoves[0].length === 0) {
-      this._takeLastMoveBucket().push(direction);
+      this.takeLastMoveBucket().push(direction);
       this.bucketOfMoves.push([]);
-    } else if (this._isNextPlayer(point)) {
-      this._takeLastMoveBucket().push(direction);
+    } else if (this.isNextPlayer(point)) {
+      this.takeLastMoveBucket().push(direction);
       this.bucketOfMoves.push([]);
     } else {
-      this._takeLastMoveBucket().push(direction);
+      this.takeLastMoveBucket().push(direction);
     }
   }
 
@@ -49,20 +54,20 @@ class MoveHistory {
    *
    * @returns last set of moves as an { Array }
    */
-  _takeLastMoveBucket() {
+  private takeLastMoveBucket(): Direction[] {
     return this.bucketOfMoves[this.bucketOfMoves.length - 1];
   }
 
-  _isNextPlayer(point) {
+  private isNextPlayer(point: Point): boolean {
     return (
-      this._isGoalArea(point.index) ||
+      this.isGoalArea(point.index) ||
       Point.filterDirections(point, false).length === 1 ||
       Point.filterDirections(point, true).length === 8 ||
       Point.filterDirections(point, true).length === 0
     );
   }
 
-  _isGoalArea(index) {
+  private isGoalArea(index: number): boolean {
     return (
       index === 3 ||
       index === 4 ||
@@ -78,7 +83,7 @@ class MoveHistory {
    *
    * @returns array of { Point }'s. This array contains initialPoint as well as all registered points
    */
-  getAllPoints() {
+  getAllPoints(): Point[] {
     return this.points;
   }
 
@@ -86,10 +91,10 @@ class MoveHistory {
    * This method will return the sequence of directions that represents the exact movement of the ball.
    * Directions are encoded by using { String } characters.
    *
-   * @returns double array { Array} of moves
+   * @returns double array { Array } of moves
    */
-  getAllDirections() {
-    let moveBuckets = [...this.bucketOfMoves];
+  getAllDirections(): Direction[][] {
+    const moveBuckets = [...this.bucketOfMoves];
     if (
       moveBuckets.length !== 1 &&
       moveBuckets[moveBuckets.length - 1].length === 0
@@ -104,7 +109,7 @@ class MoveHistory {
    *
    * @returns 1 or 0 as { Number }, 1 when first player to move, 0 when second player to move
    */
-  currentPlayer() {
+  currentPlayer(): number {
     return this.bucketOfMoves.length % 2;
   }
 }
