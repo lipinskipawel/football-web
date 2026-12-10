@@ -5,7 +5,7 @@ const h = 130;
 
 describe("makeMove", () => {
   it("should allow move S after moving NE, W", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
     const NE = engine.points[50];
     const W = engine.points[49];
     const S = engine.points[58];
@@ -18,7 +18,7 @@ describe("makeMove", () => {
   });
 
   it("should not allow move W after moving E", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
     const E = engine.points[59];
     const W = engine.points[58];
 
@@ -29,7 +29,7 @@ describe("makeMove", () => {
   });
 
   it("should allow move E when no moves were made", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
     const E = engine.points[59];
 
     const canMove = engine.canMove(E);
@@ -40,7 +40,7 @@ describe("makeMove", () => {
 
 describe("toPoint", () => {
   it("should pick the same point when clicking at that point", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
 
     const point = engine.toPoint(5, 5);
 
@@ -48,7 +48,7 @@ describe("toPoint", () => {
   });
 
   it("should pick nearest point when clicking (-1, +4)", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
 
     const point = engine.toPoint(54, 29);
 
@@ -56,7 +56,7 @@ describe("toPoint", () => {
   });
 
   it("should pick goal point when clicking at (+3, -2)", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
 
     const point = engine.toPoint(48, 3);
 
@@ -64,7 +64,7 @@ describe("toPoint", () => {
   });
 
   it("should pick starting point when clicking at (0, 0)", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
 
     const point = engine.toPoint(0, 0);
 
@@ -74,7 +74,7 @@ describe("toPoint", () => {
 
 describe("toPoints", () => {
   it("should convert one direction to point", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
 
     const points = engine.toPoints(["N"]);
 
@@ -82,7 +82,7 @@ describe("toPoints", () => {
   });
 
   it("should convert array of directions to array of points", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
     const N = engine.points[49];
 
     const points = engine.toPoints(["N", "W", "S"]);
@@ -96,7 +96,7 @@ describe("toPoints", () => {
 
 describe("canMoveToDirections", () => {
   it("should allow moving N, when no move was made", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
 
     const canMove = engine.canMoveToDirections(["N"]);
 
@@ -104,7 +104,7 @@ describe("canMoveToDirections", () => {
   });
 
   it("should not allow moving S, after moving N", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
     const N = engine.points[49];
     engine.makeMove(N);
 
@@ -114,7 +114,7 @@ describe("canMoveToDirections", () => {
   });
 
   it("should not allow to move when at least one direction is falsy", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
     const N = engine.points[49];
     engine.makeMove(N);
 
@@ -124,7 +124,7 @@ describe("canMoveToDirections", () => {
   });
 
   it("should allow to move when given complex move", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
     const N = engine.points[49];
     const W = engine.points[48];
 
@@ -139,13 +139,13 @@ describe("canMoveToDirections", () => {
 
 describe("currentPlayer", () => {
   it("should return first player when no moves has been made", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
 
     expect(engine.currentPlayer()).toBe(1);
   });
 
   it("should return second player when one move has been made", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
     const E = engine.points[59];
 
     engine.makeMove(E);
@@ -154,7 +154,7 @@ describe("currentPlayer", () => {
   });
 
   it("should return first player when complex move is being made", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
     const N = engine.points[49];
     const W = engine.points[48];
     const SE = engine.points[58];
@@ -167,7 +167,7 @@ describe("currentPlayer", () => {
   });
 
   it("should return second player when complex move has been made", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
     const N = engine.points[49];
     const W = engine.points[48];
     const SE = engine.points[58];
@@ -184,7 +184,7 @@ describe("currentPlayer", () => {
 
 describe("copy test", () => {
   it("should return second player after invoking canMoveToDirections", () => {
-    const engine = new GameEngine(w, h);
+    const engine = GameEngine.create(w, h);
     engine.canMoveToDirections(["NW"]);
     const points = engine.toPoints(["NW"]);
     points.forEach((point) => engine.makeMove(point));
@@ -192,5 +192,16 @@ describe("copy test", () => {
     const player = engine.currentPlayer();
 
     expect(player).toBe(0);
+  });
+
+  it("should not change the board when canMoveToDirections rejects the move", () => {
+    const engine = GameEngine.create(w, h);
+    const N = engine.points[49];
+
+    // going N and straight back S reuses the same line, so it is not allowed
+    const canMove = engine.canMoveToDirections(["N", "S"]);
+
+    expect(canMove).toBe(false);
+    expect(engine.canMove(N)).toBe(true);
   });
 });

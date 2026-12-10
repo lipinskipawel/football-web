@@ -1,6 +1,6 @@
 import MoveHistory from "./MoveHistory";
 import Point from "./Point";
-import { directionToDifference } from "./Direction";
+import { type Direction, directionToDifference } from "./Direction";
 import preparePoint from "./StartingPoints";
 
 /**
@@ -10,21 +10,36 @@ import preparePoint from "./StartingPoints";
  *   - ensuring all the game invariants holds at any time
  */
 class GameEngine {
-  constructor(width, height) {
-    this.points = GameEngine.getAllPoints(width, height);
-    this.ball = this.points[58];
-    this.moveHistory = new MoveHistory(this.ball);
+  readonly points: Point[];
+  readonly moveHistory: MoveHistory;
+  private ball: Point;
+
+  private constructor(
+    points: Point[],
+    moveHistory: MoveHistory,
+    ball: Point
+  ) {
+    this.points = points;
+    this.moveHistory = moveHistory;
+    this.ball = ball;
   }
 
-  copy(gameEngine) {
-    const copy = new GameEngine();
-    copy.points = [...gameEngine.points];
-    copy.ball = copy.points[gameEngine.ball.index];
-    copy.moveHistory = gameEngine.moveHistory.copy();
-    return copy;
+  static create(width: number, height: number): GameEngine {
+    const points = GameEngine.getAllPoints(width, height);
+    const ball = points[58];
+    return new GameEngine(points, new MoveHistory(ball), ball);
   }
 
-  toPoint(x, y) {
+  copy(): GameEngine {
+    const points = this.points.map((point) => point.copy());
+    return new GameEngine(
+      points,
+      this.moveHistory.copy(),
+      points[this.ball.index]
+    );
+  }
+
+  toPoint(x: number, y: number): Point {
     const realCoordinates = this.points
       .map((point, index) => {
         const distance = point.computeDistance(x, y);
@@ -44,7 +59,7 @@ class GameEngine {
    * @param directions is an array of Directions such as [N, NE, E, SE, S, SW, W, NE]
    * @return array of Point's
    */
-  toPoints(directions) {
+  toPoints(directions: Direction[]): Point[] {
     let virtualBallPosition = this.ball.index;
     return directions
       .map((dir) => directionToDifference(dir))
@@ -57,21 +72,21 @@ class GameEngine {
    *
    * @returns array of { Point }'s
    */
-  getPointsThatWereClicked() {
+  getPointsThatWereClicked(): Point[] {
     return this.moveHistory.getAllPoints();
   }
 
   /**
    * This method creates all logical { Point }'s that are needed to represent the game state.
    */
-  static getAllPoints(width, height) {
-    const x = GameEngine._computeXes(width);
-    const y = GameEngine._computeYes(height);
-    var index = 0;
-    var points = [];
+  static getAllPoints(width: number, height: number): Point[] {
+    const x = GameEngine.computeXes(width);
+    const y = GameEngine.computeYes(height);
+    let index = 0;
+    const points: Point[] = [];
 
-    for (var i = 0; i < y.length; i++) {
-      for (var j = 0; j < x.length; j++) {
+    for (let i = 0; i < y.length; i++) {
+      for (let j = 0; j < x.length; j++) {
         const point = new Point(x[j], y[i], index);
         points.push(preparePoint(point));
         index++;
@@ -80,37 +95,35 @@ class GameEngine {
     return points;
   }
 
-  static _computeXes(width) {
+  private static computeXes(width: number): number[] {
     const spaceBetweenDots = width / 9;
     const startingPoint = spaceBetweenDots / 2;
-    const xes = new Array(9);
+    const xes = new Array<number>(9);
 
-    for (var i = 0; i < 9; i++) {
+    for (let i = 0; i < 9; i++) {
       xes[i] = startingPoint + spaceBetweenDots * i;
     }
     return xes;
   }
 
-  static _computeYes(width) {
-    const spaceBetweenDots = width / 13;
+  private static computeYes(height: number): number[] {
+    const spaceBetweenDots = height / 13;
     const startingPoint = spaceBetweenDots / 2;
-    const xes = new Array(9);
+    const yes = new Array<number>(13);
 
-    for (var i = 0; i < 13; i++) {
-      xes[i] = startingPoint + spaceBetweenDots * i;
+    for (let i = 0; i < 13; i++) {
+      yes[i] = startingPoint + spaceBetweenDots * i;
     }
-    return xes;
+    return yes;
   }
 
-  helper_printing_all_points() {
-    return this.points;
-  }
-
-  makeMove(point) {
-    this.ball.makeMove(point);
-    this.points[point.index].makeMove(this.ball);
-    this.ball = this.points[point.index];
-    this.moveHistory.register(point);
+  makeMove(point: Point): void {
+    // use this engine's own point: the given one may come from another engine (see copy())
+    const destination = this.points[point.index];
+    this.ball.makeMove(destination);
+    destination.makeMove(this.ball);
+    this.ball = destination;
+    this.moveHistory.register(destination);
   }
 
   /**
@@ -118,12 +131,12 @@ class GameEngine {
    *
    * @returns moves as { Array }
    */
-  currentPlayerMoves() {
+  currentPlayerMoves(): Direction[] {
     const moves = this.moveHistory.getAllDirections();
     return moves[moves.length - 1];
   }
 
-  canMove(point) {
+  canMove(point: Point): boolean {
     return this.ball.canMove(point.index);
   }
 
@@ -133,8 +146,8 @@ class GameEngine {
    * @param directions is an array of {String}. Possible strings are [N, NE, E, SE, S, SW, W, NW]
    * @return bool, true only when ball can be moved by given directions otherwise false
    */
-  canMoveToDirections(directions) {
-    const copy = this.copy(this);
+  canMoveToDirections(directions: Direction[]): boolean {
+    const copy = this.copy();
     return this.toPoints(directions).every((point) => {
       if (copy.canMove(point)) {
         copy.makeMove(point);
@@ -149,7 +162,7 @@ class GameEngine {
    *
    * @returns 1 or 0 as { Number }, 1 when first player to move, 0 when second player to move
    */
-  currentPlayer() {
+  currentPlayer(): number {
     return this.moveHistory.currentPlayer();
   }
 }

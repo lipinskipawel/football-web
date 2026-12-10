@@ -23,7 +23,7 @@ const height = 600;
  * @param playerTurn indicates on which turn the application user should move
  */
 const GameFrame = ({ gameId, onPlayerChange, playerTurn }) => {
-  const [engine, setEngine] = useState(new GameEngine(width, height));
+  const [engine, setEngine] = useState(GameEngine.create(width, height));
   const [canvasRef, drawMoves] = useCanvas(engine.points);
   const dataReceivedFromOpponent = useCallback(
     (data) => {

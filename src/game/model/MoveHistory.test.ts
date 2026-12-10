@@ -2,7 +2,7 @@ import GameEngine from "./GameEngine";
 
 describe("currentPlayerMoves", () => {
   it("should return [[]] when no point has been registered yet", () => {
-    const engine = new GameEngine(90, 130);
+    const engine = GameEngine.create(90, 130);
 
     expect(engine.moveHistory.getAllDirections()).toEqual(
       expect.arrayContaining([[]])
@@ -10,7 +10,7 @@ describe("currentPlayerMoves", () => {
   });
 
   it("should return [[N]] when N moves was made", () => {
-    const engine = new GameEngine(90, 130);
+    const engine = GameEngine.create(90, 130);
     const points = engine.points;
 
     engine.makeMove(points[49]);
@@ -21,7 +21,7 @@ describe("currentPlayerMoves", () => {
   });
 
   it("should return [[N], [N]] when N and N was made", () => {
-    const engine = new GameEngine(90, 130);
+    const engine = GameEngine.create(90, 130);
     const points = engine.points;
 
     engine.makeMove(points[49]);
@@ -33,7 +33,7 @@ describe("currentPlayerMoves", () => {
   });
 
   it("should return [[N], [W], [SE, E] when N and W and SE, E was made", () => {
-    const engine = new GameEngine(90, 130);
+    const engine = GameEngine.create(90, 130);
     const points = engine.points;
 
     engine.makeMove(points[49]);

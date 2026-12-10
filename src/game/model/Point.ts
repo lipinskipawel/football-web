@@ -18,6 +18,14 @@ class Point {
     this.directions = new Map(DIRECTIONS.map((d) => [d, true]));
   }
 
+  copy(): Point {
+    const copy = new Point(this.x, this.y, this.index);
+    this.directions.forEach((allowed, direction) => {
+      copy.directions.set(direction, allowed);
+    });
+    return copy;
+  }
+
   notAllowToMove(directionsArray: Direction[]): void {
     directionsArray.forEach((dir) => {
       this.directions.set(dir, false);
