@@ -15,8 +15,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "typecheck": "tsc --watch",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit --watch",
     "preview": "vite preview",
     "test": "vitest"
   },

@@ -1,11 +1,18 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
+import type Point from "../model/Point";
 
-function setUpPlayField(cxt, width, height) {
+type Dot = Pick<Point, "x" | "y">;
+
+function setUpPlayField(
+  cxt: CanvasRenderingContext2D,
+  width: number,
+  height: number
+): void {
   cxt.fillStyle = "rgba(0, 170, 45)";
   cxt.fillRect(0, 0, width, height);
 }
 
-function drawDots(dots, cxt) {
+function drawDots(dots: readonly Dot[], cxt: CanvasRenderingContext2D): void {
   const dotSize = 3;
 
   cxt.strokeStyle = "white";
@@ -18,7 +25,7 @@ function drawDots(dots, cxt) {
   cxt.stroke();
 }
 
-function drawPitch(dots, cxt) {
+function drawPitch(dots: readonly Dot[], cxt: CanvasRenderingContext2D): void {
   cxt.beginPath();
   cxt.strokeStyle = "white";
   cxt.lineWidth = 5;
@@ -39,13 +46,16 @@ function drawPitch(dots, cxt) {
   cxt.stroke();
 }
 
-function startDrawingMovesFromTheCenter(dots, cxt) {
+function startDrawingMovesFromTheCenter(
+  dots: readonly Dot[],
+  cxt: CanvasRenderingContext2D
+): void {
   cxt.beginPath();
   cxt.moveTo(dots[58].x, dots[58].y);
   cxt.lineTo(dots[58].x, dots[58].y);
 }
 
-function drawBall(cxt, ball) {
+function drawBall(cxt: CanvasRenderingContext2D, ball: Dot): void {
   const dotSize = 4;
   cxt.beginPath();
   cxt.arc(ball.x, ball.y, dotSize, 0, Math.PI * 2, false);
@@ -53,51 +63,58 @@ function drawBall(cxt, ball) {
   cxt.stroke();
 }
 
-function clearCanvas(cxt, width, height) {
+function clearCanvas(
+  cxt: CanvasRenderingContext2D,
+  width: number,
+  height: number
+): void {
   cxt.clearRect(0, 0, width, height);
 }
 
-const useCanvas = (points) => {
-  const canvasRef = useRef(null);
-  const contextRef = useRef(null);
+const useCanvas = (points: readonly Point[]) => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const contextRef = useRef<CanvasRenderingContext2D | null>(null);
   const dots = useMemo(() => [...points], [points]);
 
   const drawMoves = useCallback(
-    (moves) => {
-      clearCanvas(
-        contextRef.current,
-        canvasRef.current.width,
-        canvasRef.current.height
-      );
-      setUpPlayField(
-        contextRef.current,
-        canvasRef.current.width,
-        canvasRef.current.height
-      );
-      drawDots(dots, contextRef.current);
-      drawPitch(dots, contextRef.current);
-      startDrawingMovesFromTheCenter(dots, contextRef.current);
+    (moves: readonly Dot[]) => {
+      const canvas = canvasRef.current;
+      const cxt = contextRef.current;
+      if (canvas === null || cxt === null) {
+        return;
+      }
+      clearCanvas(cxt, canvas.width, canvas.height);
+      setUpPlayField(cxt, canvas.width, canvas.height);
+      drawDots(dots, cxt);
+      drawPitch(dots, cxt);
+      startDrawingMovesFromTheCenter(dots, cxt);
       moves.forEach((move) => {
-        contextRef.current.lineTo(move.x, move.y);
-        contextRef.current.stroke();
+        cxt.lineTo(move.x, move.y);
+        cxt.stroke();
       });
       const ball =
         moves[moves.length - 1] === undefined
           ? dots[58]
           : moves[moves.length - 1];
-      drawBall(contextRef.current, ball);
+      drawBall(cxt, ball);
     },
     [dots]
   );
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    if (canvas === null) {
+      return;
+    }
     const context = canvas.getContext("2d");
+    if (context === null) {
+      throw new Error("Canvas 2D context is not supported");
+    }
     contextRef.current = context;
     drawMoves([]);
   }, [drawMoves]);
 
-  return /** @type {const} */ ([canvasRef, drawMoves]);
+  return [canvasRef, drawMoves] as const;
 };
 
 export default useCanvas;
