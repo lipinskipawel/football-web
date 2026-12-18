@@ -1,7 +1,11 @@
 import GamePlayer from "./GamePlayer";
 
-const GamePlayers = ({ active }) => {
-  const computeBackground = (condition) => {
+type Props = {
+  active: 0 | 1;
+};
+
+const GamePlayers = ({ active }: Props) => {
+  const computeBackground = (condition: boolean) => {
     if (condition) {
       return "#b9f5bf";
     } else {
