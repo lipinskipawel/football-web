@@ -1,5 +1,6 @@
 import { type MouseEvent, useCallback, useState } from "react";
 import config from "../config";
+import { type GameMove, isGameMove } from "../api/game";
 import useWebSocket from "../hooks/useWebSocket";
 import type { Direction } from "./model/Direction";
 import GameEngine from "./model/GameEngine";
@@ -29,8 +30,8 @@ const GameFrame = ({ gameId, onPlayerChange, playerTurn }: Props) => {
   const [engine, setEngine] = useState(GameEngine.create(width, height));
   const [canvasRef, drawMoves] = useCanvas(engine.points);
   const dataReceivedFromOpponent = useCallback(
-    (data: { move?: Direction[] }) => {
-      if (data.move !== undefined) {
+    (data: unknown) => {
+      if (isGameMove(data)) {
         const canMove = engine.canMoveToDirections(data.move);
         if (canMove) {
           const points = engine.toPoints(data.move);
@@ -43,7 +44,7 @@ const GameFrame = ({ gameId, onPlayerChange, playerTurn }: Props) => {
     },
     [engine, drawMoves, onPlayerChange],
   );
-  const { send } = useWebSocket<{ move?: Direction[] }, { move: Direction[] }>(
+  const { send } = useWebSocket<unknown, GameMove>(
     `${config.webSocket.serverUrl}/game/${gameId}`,
     dataReceivedFromOpponent,
   );
@@ -62,7 +63,7 @@ const GameFrame = ({ gameId, onPlayerChange, playerTurn }: Props) => {
     }
   };
 
-  const moveEnvelop = (arrayOfMoves: Direction[]) => {
+  const moveEnvelop = (arrayOfMoves: Direction[]): GameMove => {
     return { move: arrayOfMoves };
   };
 
