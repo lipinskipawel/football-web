@@ -19,8 +19,8 @@ const height = 600;
  *
  * @component
  * @param gameId this is a gameId used to connect to game
- * @param onPlayerChange is a callback function that takes 1 or 0 to indicate player to move
- * @param playerTurn indicates on which turn the application user should move
+ * @param onPlayerChange is a callback function that takes the Player to move ("FIRST" or "SECOND")
+ * @param playerTurn the Player ("FIRST" or "SECOND") the application user plays as
  */
 const GameFrame = ({ gameId, onPlayerChange, playerTurn }) => {
   const [engine, setEngine] = useState(GameEngine.create(width, height));
@@ -50,23 +50,13 @@ const GameFrame = ({ gameId, onPlayerChange, playerTurn }) => {
     const { offsetX, offsetY } = nativeEvent;
     const point = engine.toPoint(offsetX, offsetY);
     const canMove = engine.canMove(point);
-    if (canMove && canMoveAccordingTo(engine.currentPlayer())) {
+    if (canMove && engine.currentPlayer() === playerTurn) {
       engine.makeMove(point);
       setEngine(engine);
       drawMoves(engine.getPointsThatWereClicked());
       onPlayerChange(engine.currentPlayer());
       send(moveEnvelop(engine.currentPlayerMoves()));
     }
-  };
-
-  /**
-   * Checks whether the user of the application (playerTurn) can move.
-   * This function does that by comparing the playerNumber with the playerTurn.
-   *
-   * @param playerNumber { Number } that is 1 or 0
-   */
-  const canMoveAccordingTo = (playerNumber) => {
-    return playerTurn === (playerNumber === 1 ? "first" : "second");
   };
 
   const moveEnvelop = (arrayOfMoves) => {

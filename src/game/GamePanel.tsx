@@ -3,16 +3,23 @@ import GameFrame from "./GameFrame";
 import GamePlayers from "./GamePlayers";
 import "./GamePanel.css";
 import { useCallback, useState } from "react";
+import { isPlayer, type Player } from "./model/Player";
 
 const GamePanel = () => {
   const params = useParams();
   const location = useLocation();
-  const [playerTurn] = useState(location.state);
-  const [isFirst, setIsFirst] = useState(1);
+  const [playerTurn] = useState(
+    isPlayer(location.state) ? location.state : undefined,
+  );
+  const [activePlayer, setActivePlayer] = useState<Player>("FIRST");
 
-  const onPlayer = useCallback((player) => {
-    setIsFirst(player);
+  const onPlayer = useCallback((player: Player) => {
+    setActivePlayer(player);
   }, []);
+
+  if (params.gameId === undefined) {
+    return <div className="game-panel">Missing game id</div>;
+  }
 
   return (
     <div className="game-panel">
@@ -23,7 +30,7 @@ const GamePanel = () => {
           onPlayerChange={onPlayer}
           playerTurn={playerTurn}
         />
-        <GamePlayers active={isFirst} />
+        <GamePlayers active={activePlayer} />
       </div>
     </div>
   );

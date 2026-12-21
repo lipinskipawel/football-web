@@ -1,7 +1,8 @@
 import GamePlayer from "./GamePlayer";
+import type { Player } from "./model/Player";
 
 type Props = {
-  active: 0 | 1;
+  active: Player;
 };
 
 const GamePlayers = ({ active }: Props) => {
@@ -17,11 +18,11 @@ const GamePlayers = ({ active }: Props) => {
     <div className="game-player">
       <GamePlayer
         username="first"
-        background={computeBackground(active === 1)}
+        background={computeBackground(active === "FIRST")}
       />
       <GamePlayer
         username="second"
-        background={computeBackground(active !== 1)}
+        background={computeBackground(active === "SECOND")}
       />
     </div>
   );

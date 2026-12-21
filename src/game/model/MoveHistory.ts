@@ -1,5 +1,6 @@
 import Point from "./Point";
 import { type Direction, differenceToDirection } from "./Direction";
+import type { Player } from "./Player";
 
 /**
  * This class is able to record all moves that has been made.
@@ -107,10 +108,11 @@ class MoveHistory {
   /**
    * This method will compute whether current player to move is first or second.
    *
-   * @returns 1 or 0 as { Number }, 1 when first player to move, 0 when second player to move
+   * Each turn opens a new bucket of moves and the first bucket belongs to the
+   * first player, so an odd number of buckets means it is the first player's turn.
    */
-  currentPlayer(): number {
-    return this.bucketOfMoves.length % 2;
+  currentPlayer(): Player {
+    return this.bucketOfMoves.length % 2 === 1 ? "FIRST" : "SECOND";
   }
 }
 

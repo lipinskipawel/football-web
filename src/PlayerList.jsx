@@ -13,9 +13,9 @@ const PlayerList = () => {
   const getPlayerTurn = useCallback(
     (data) => {
       if (nickname === data.first.username) {
-        return "first";
+        return "FIRST";
       }
-      return "second";
+      return "SECOND";
     },
     [nickname]
   );

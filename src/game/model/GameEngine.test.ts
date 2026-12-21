@@ -141,7 +141,7 @@ describe("currentPlayer", () => {
   it("should return first player when no moves has been made", () => {
     const engine = GameEngine.create(w, h);
 
-    expect(engine.currentPlayer()).toBe(1);
+    expect(engine.currentPlayer()).toBe("FIRST");
   });
 
   it("should return second player when one move has been made", () => {
@@ -150,7 +150,7 @@ describe("currentPlayer", () => {
 
     engine.makeMove(E);
 
-    expect(engine.currentPlayer()).toBe(0);
+    expect(engine.currentPlayer()).toBe("SECOND");
   });
 
   it("should return first player when complex move is being made", () => {
@@ -163,7 +163,7 @@ describe("currentPlayer", () => {
     engine.makeMove(W);
     engine.makeMove(SE);
 
-    expect(engine.currentPlayer()).toBe(1);
+    expect(engine.currentPlayer()).toBe("FIRST");
   });
 
   it("should return second player when complex move has been made", () => {
@@ -178,7 +178,7 @@ describe("currentPlayer", () => {
     engine.makeMove(SE);
     engine.makeMove(E);
 
-    expect(engine.currentPlayer()).toBe(0);
+    expect(engine.currentPlayer()).toBe("SECOND");
   });
 });
 
@@ -191,7 +191,7 @@ describe("copy test", () => {
 
     const player = engine.currentPlayer();
 
-    expect(player).toBe(0);
+    expect(player).toBe("SECOND");
   });
 
   it("should not change the board when canMoveToDirections rejects the move", () => {

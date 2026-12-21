@@ -2,6 +2,7 @@ import MoveHistory from "./MoveHistory";
 import Point from "./Point";
 import { type Direction, directionToDifference } from "./Direction";
 import preparePoint from "./StartingPoints";
+import type { Player } from "./Player";
 
 /**
  * This is main abstraction used to play a game.
@@ -159,10 +160,8 @@ class GameEngine {
 
   /**
    * This method is able to return current player that is allowed to move.
-   *
-   * @returns 1 or 0 as { Number }, 1 when first player to move, 0 when second player to move
    */
-  currentPlayer(): number {
+  currentPlayer(): Player {
     return this.moveHistory.currentPlayer();
   }
 }
