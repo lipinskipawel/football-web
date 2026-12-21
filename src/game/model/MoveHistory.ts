@@ -26,13 +26,11 @@ class MoveHistory {
 
   /**
    * This method is the API entry point of {@link MoveHistory} class.
-   * This method takes a { Point } and stores it.
+   * This method takes a point and stores it.
    * This method will automatically detects moves made in other turns and it will
    * put them into a separate bucket. All buckets are kept in bucketOfMoves.
    * Example content of the bucketOfMoves is as follow:
    * [["N"], ["W"], ["SE", "E"], ["N"], ["E"]]. Bucket is defined as an array of directions.
-   *
-   * @param point { Point } that will be stored
    */
   register(point: Point): void {
     const lastPoint = this.points[this.points.length - 1];
@@ -52,8 +50,6 @@ class MoveHistory {
 
   /**
    * This method selects the last bucket of moves from the bucketOfMoves.
-   *
-   * @returns last set of moves as an { Array }
    */
   private takeLastMoveBucket(): Direction[] {
     return this.bucketOfMoves[this.bucketOfMoves.length - 1];
@@ -80,9 +76,8 @@ class MoveHistory {
   }
 
   /**
-   * This method will return all previously stored points by the {@link MoveHistory#register} method.
-   *
-   * @returns array of { Point }'s. This array contains initialPoint as well as all registered points
+   * This method will return all previously stored points by the {@link MoveHistory#register} method,
+   * starting with the initialPoint.
    */
   getAllPoints(): Point[] {
     return this.points;
@@ -90,9 +85,6 @@ class MoveHistory {
 
   /**
    * This method will return the sequence of directions that represents the exact movement of the ball.
-   * Directions are encoded by using { String } characters.
-   *
-   * @returns double array { Array } of moves
    */
   getAllDirections(): Direction[][] {
     const moveBuckets = [...this.bucketOfMoves];

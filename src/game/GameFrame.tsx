@@ -1,11 +1,19 @@
-import { useCallback, useState } from "react";
+import { type MouseEvent, useCallback, useState } from "react";
 import config from "../config";
 import useWebSocket from "../hooks/useWebSocket";
+import type { Direction } from "./model/Direction";
 import GameEngine from "./model/GameEngine";
+import type { Player } from "./model/Player";
 import useCanvas from "./ui/useCanvas";
 
-const width = 500;
-const height = 600;
+const width: number = 500;
+const height: number = 600;
+
+type Props = {
+  gameId: string;
+  onPlayerChange: (player: Player) => void;
+  playerTurn: Player | undefined;
+};
 
 /**
  * This component is responsible for displaying a game field as well as using
@@ -16,17 +24,12 @@ const height = 600;
  *
  * This component makes and validates moves by using GameEngine.
  * This component draws moves by using useCanvas hook.
- *
- * @component
- * @param gameId this is a gameId used to connect to game
- * @param onPlayerChange is a callback function that takes the Player to move ("FIRST" or "SECOND")
- * @param playerTurn the Player ("FIRST" or "SECOND") the application user plays as
  */
-const GameFrame = ({ gameId, onPlayerChange, playerTurn }) => {
+const GameFrame = ({ gameId, onPlayerChange, playerTurn }: Props) => {
   const [engine, setEngine] = useState(GameEngine.create(width, height));
   const [canvasRef, drawMoves] = useCanvas(engine.points);
   const dataReceivedFromOpponent = useCallback(
-    (data) => {
+    (data: { move?: Direction[] }) => {
       if (data.move !== undefined) {
         const canMove = engine.canMoveToDirections(data.move);
         if (canMove) {
@@ -38,14 +41,14 @@ const GameFrame = ({ gameId, onPlayerChange, playerTurn }) => {
         }
       }
     },
-    [engine, drawMoves, onPlayerChange]
+    [engine, drawMoves, onPlayerChange],
   );
-  const { send } = useWebSocket(
+  const { send } = useWebSocket<{ move?: Direction[] }, { move: Direction[] }>(
     `${config.webSocket.serverUrl}/game/${gameId}`,
-    dataReceivedFromOpponent
+    dataReceivedFromOpponent,
   );
 
-  const onClick = ({ nativeEvent }) => {
+  const onClick = ({ nativeEvent }: MouseEvent<HTMLCanvasElement>) => {
     nativeEvent.stopPropagation();
     const { offsetX, offsetY } = nativeEvent;
     const point = engine.toPoint(offsetX, offsetY);
@@ -59,7 +62,7 @@ const GameFrame = ({ gameId, onPlayerChange, playerTurn }) => {
     }
   };
 
-  const moveEnvelop = (arrayOfMoves) => {
+  const moveEnvelop = (arrayOfMoves: Direction[]) => {
     return { move: arrayOfMoves };
   };
 

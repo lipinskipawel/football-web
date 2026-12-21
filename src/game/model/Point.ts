@@ -53,9 +53,6 @@ class Point {
 
   /**
    * This method will return the array of directions that met given condition.
-   *
-   * @param point { Point } that will be examined
-   * @param condition { Boolean } that will be checked
    */
   static filterDirections(point: Point, condition: boolean): Direction[] {
     return Array.from(point.directions.entries())

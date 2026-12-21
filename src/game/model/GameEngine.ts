@@ -7,7 +7,7 @@ import type { Player } from "./Player";
 /**
  * This is main abstraction used to play a game.
  * This class is responsible for two things:
- *   - performing conversion between x,y canvas coordinates to logical point { Point }
+ *   - performing conversion between x,y canvas coordinates to logical point
  *   - ensuring all the game invariants holds at any time
  */
 class GameEngine {
@@ -56,9 +56,6 @@ class GameEngine {
 
   /**
    * This method will convert directions to Point's.
-   *
-   * @param directions is an array of Directions such as [N, NE, E, SE, S, SW, W, NE]
-   * @return array of Point's
    */
   toPoints(directions: Direction[]): Point[] {
     let virtualBallPosition = this.ball.index;
@@ -70,15 +67,13 @@ class GameEngine {
   /**
    * This method return an array of points.
    * Those points represent the ball movement throughout the game.
-   *
-   * @returns array of { Point }'s
    */
   getPointsThatWereClicked(): Point[] {
     return this.moveHistory.getAllPoints();
   }
 
   /**
-   * This method creates all logical { Point }'s that are needed to represent the game state.
+   * This method creates all logical points that are needed to represent the game state.
    */
   static getAllPoints(width: number, height: number): Point[] {
     const x = GameEngine.computeXes(width);
@@ -129,8 +124,6 @@ class GameEngine {
 
   /**
    * This method will always return an array of current player moves.
-   *
-   * @returns moves as { Array }
    */
   currentPlayerMoves(): Direction[] {
     const moves = this.moveHistory.getAllDirections();
@@ -143,9 +136,6 @@ class GameEngine {
 
   /**
    * This method will check whether the ball can move to given directions.
-   *
-   * @param directions is an array of {String}. Possible strings are [N, NE, E, SE, S, SW, W, NW]
-   * @return bool, true only when ball can be moved by given directions otherwise false
    */
   canMoveToDirections(directions: Direction[]): boolean {
     const copy = this.copy();
