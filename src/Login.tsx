@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from "react";
 import { useNavigate } from "react-router";
 import useLocalStorage from "./hooks/useLocalStorage";
 
@@ -5,13 +6,16 @@ const Login = () => {
   const [nickname, setNickname] = useLocalStorage("nickname");
   const navigate = useNavigate();
 
-  const onKeyUp = (e) => {
-    e.preventDefault();
-    setNickname(e.target.value);
-    if (e.key === "Enter") {
-      setNickname(nickname);
-      navigate("/");
+  const onKeyUp = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== "Enter") {
+      return;
     }
+    const value = e.currentTarget.value.trim();
+    if (value === "") {
+      return;
+    }
+    setNickname(value);
+    navigate("/");
   };
 
   return (
