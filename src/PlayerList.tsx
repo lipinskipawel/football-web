@@ -4,44 +4,51 @@ import config from "./config";
 import Player from "./Player";
 import { useNavigate } from "react-router";
 import useLocalStorage from "./hooks/useLocalStorage";
+import {
+  type PlayPairing,
+  type RequestToPlay,
+  type WaitingPlayers,
+  isPlayPairing,
+  isWaitingPlayers,
+} from "./api/lobby";
+import type { Player as GamePlayer } from "./game/model/Player";
 
 const PlayerList = () => {
   const navigate = useNavigate();
-  const [players, setPlayers] = useState([]);
+  const [players, setPlayers] = useState<WaitingPlayers["players"]>([]);
 
   const [nickname] = useLocalStorage("nickname", "anonymous");
   const getPlayerTurn = useCallback(
-    (data) => {
-      if (nickname === data.first.username) {
+    (pairing: PlayPairing): GamePlayer => {
+      if (nickname === pairing.first.username) {
         return "FIRST";
       }
       return "SECOND";
     },
-    [nickname]
+    [nickname],
   );
   const onDataCallback = useCallback(
-    (data) => {
-      if (data.players !== undefined) {
+    (data: unknown) => {
+      if (isWaitingPlayers(data)) {
         setPlayers(data.players);
-      } else if (data.redirectEndpoint !== undefined) {
+      } else if (isPlayPairing(data)) {
         navigate(data.redirectEndpoint, { state: getPlayerTurn(data) });
       }
     },
-    [navigate, getPlayerTurn]
+    [navigate, getPlayerTurn],
   );
 
-  const { send, error } = useWebSocket(
+  const { send, error } = useWebSocket<unknown, RequestToPlay>(
     config.webSocket.lobbyUrl,
-    onDataCallback
+    onDataCallback,
   );
 
-  const onClickPlayer = (clickedUsername) => {
-    const requestToPlay = {
+  const onClickPlayer = (clickedUsername: string) => {
+    send({
       opponent: {
         username: clickedUsername,
       },
-    };
-    send(requestToPlay);
+    });
   };
 
   return (
@@ -51,7 +58,6 @@ const PlayerList = () => {
         <Player
           key={player.username}
           nickname={player.username}
-          isPlaying={false}
           onClickCallback={onClickPlayer}
         />
       ))}
