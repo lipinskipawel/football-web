@@ -5,7 +5,7 @@ describe("currentPlayerMoves", () => {
     const engine = GameEngine.create(90, 130);
 
     expect(engine.moveHistory.getAllDirections()).toEqual(
-      expect.arrayContaining([[]])
+      expect.arrayContaining([[]]),
     );
   });
 
@@ -16,7 +16,7 @@ describe("currentPlayerMoves", () => {
     engine.makeMove(points[49]);
 
     expect(engine.moveHistory.getAllDirections()).toEqual(
-      expect.arrayContaining([["N"]])
+      expect.arrayContaining([["N"]]),
     );
   });
 
@@ -28,7 +28,7 @@ describe("currentPlayerMoves", () => {
     engine.makeMove(points[40]);
 
     expect(engine.moveHistory.getAllDirections()).toEqual(
-      expect.arrayContaining([["N"], ["N"]])
+      expect.arrayContaining([["N"], ["N"]]),
     );
   });
 
@@ -42,7 +42,7 @@ describe("currentPlayerMoves", () => {
     engine.makeMove(points[59]);
 
     expect(engine.moveHistory.getAllDirections()).toEqual(
-      expect.arrayContaining([["N"], ["W"], ["SE", "E"]])
+      expect.arrayContaining([["N"], ["W"], ["SE", "E"]]),
     );
   });
 });

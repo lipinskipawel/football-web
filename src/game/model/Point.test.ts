@@ -85,7 +85,7 @@ describe("filterDirections", () => {
     const actual = Point.filterDirections(point, true);
 
     expect(actual).toEqual(
-      expect.arrayContaining(["NW", "W", "SW", "S", "SE", "NE"])
+      expect.arrayContaining(["NW", "W", "SW", "S", "SE", "NE"]),
     );
   });
 });

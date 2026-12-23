@@ -31,14 +31,21 @@ const useWebSocket = <In = unknown, Out = unknown>(
     };
     socket.onmessage = (event: MessageEvent) => {
       if (typeof event.data !== "string") {
-        console.error("Received non-text WebSocket message, ignoring it", event.data);
+        console.error(
+          "Received non-text WebSocket message, ignoring it",
+          event.data,
+        );
         return;
       }
       try {
         const data: In = JSON.parse(event.data);
         callbackOnMessage(data);
       } catch (e) {
-        console.error("Received WebSocket message that is not valid JSON", event.data, e);
+        console.error(
+          "Received WebSocket message that is not valid JSON",
+          event.data,
+          e,
+        );
         return;
       }
     };

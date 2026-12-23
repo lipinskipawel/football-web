@@ -6,7 +6,7 @@ type Dot = Pick<Point, "x" | "y">;
 function setUpPlayField(
   cxt: CanvasRenderingContext2D,
   width: number,
-  height: number
+  height: number,
 ): void {
   cxt.fillStyle = "rgba(0, 170, 45)";
   cxt.fillRect(0, 0, width, height);
@@ -48,7 +48,7 @@ function drawPitch(dots: readonly Dot[], cxt: CanvasRenderingContext2D): void {
 
 function startDrawingMovesFromTheCenter(
   dots: readonly Dot[],
-  cxt: CanvasRenderingContext2D
+  cxt: CanvasRenderingContext2D,
 ): void {
   cxt.beginPath();
   cxt.moveTo(dots[58].x, dots[58].y);
@@ -66,7 +66,7 @@ function drawBall(cxt: CanvasRenderingContext2D, ball: Dot): void {
 function clearCanvas(
   cxt: CanvasRenderingContext2D,
   width: number,
-  height: number
+  height: number,
 ): void {
   cxt.clearRect(0, 0, width, height);
 }
@@ -98,7 +98,7 @@ const useCanvas = (points: readonly Point[]) => {
           : moves[moves.length - 1];
       drawBall(cxt, ball);
     },
-    [dots]
+    [dots],
   );
 
   useEffect(() => {

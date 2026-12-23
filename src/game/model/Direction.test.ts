@@ -19,9 +19,14 @@ describe("differenceToDirection", () => {
     expect(direction).toEqual("N");
   });
 
-  it.each(DIRECTIONS)("should be the inverse of directionToDifference for %s", (direction) => {
-    expect(differenceToDirection(directionToDifference(direction))).toEqual(direction);
-  });
+  it.each(DIRECTIONS)(
+    "should be the inverse of directionToDifference for %s",
+    (direction) => {
+      expect(differenceToDirection(directionToDifference(direction))).toEqual(
+        direction,
+      );
+    },
+  );
 
   it("should throw for a difference that is not a neighbour", () => {
     expect(() => differenceToDirection(0)).toThrow();

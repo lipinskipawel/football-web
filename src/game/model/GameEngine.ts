@@ -15,11 +15,7 @@ class GameEngine {
   readonly moveHistory: MoveHistory;
   private ball: Point;
 
-  private constructor(
-    points: Point[],
-    moveHistory: MoveHistory,
-    ball: Point
-  ) {
+  private constructor(points: Point[], moveHistory: MoveHistory, ball: Point) {
     this.points = points;
     this.moveHistory = moveHistory;
     this.ball = ball;
@@ -36,7 +32,7 @@ class GameEngine {
     return new GameEngine(
       points,
       this.moveHistory.copy(),
-      points[this.ball.index]
+      points[this.ball.index],
     );
   }
 
