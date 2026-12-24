@@ -5,12 +5,9 @@
     "target": "es2022",
     "jsx": "react-jsx",
     "types": ["vite/client", "vitest/globals"],
-    "allowJs": true,
-    "checkJs": false,
     "strict": true,
     "noEmit": true,
-    "skipLibCheck": true,
-    "maxNodeModuleJsDepth": 0
+    "skipLibCheck": true
   },
   "exclude": ["node_modules", "dist"]
 }

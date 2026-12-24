@@ -21,7 +21,7 @@ pnpm install
 
 The app talks to the football server over WebSocket, so the server must be running
 on `ws://localhost:8080` (the lobby is at `ws://localhost:8080/lobby`).
-The URLs are set in `src/config.js`.
+The URLs are set in `src/config.ts`.
 
 ## Available scripts
 

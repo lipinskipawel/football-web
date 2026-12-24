@@ -4,7 +4,12 @@ import { BrowserRouter as Router } from "react-router";
 import App from "./App";
 import "./index.css";
 
-createRoot(document.getElementById("root")).render(
+const root = document.getElementById("root");
+if (root === null) {
+  throw new Error('Missing <div id="root"> in index.html');
+}
+
+createRoot(root).render(
   <React.StrictMode>
     <Router>
       <App />
